@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 222 47% 6%;
+  --foreground: 210 40% 98%;
+  --card: 223 39% 10%;
+  --card-foreground: 210 40% 98%;
+  --popover: 223 39% 10%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 172 82% 55%;
+  --primary-foreground: 223 39% 10%;
+  --secondary: 221 26% 16%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 221 26% 18%;
+  --muted-foreground: 215 16% 65%;
+  --accent: 217 25% 20%;
+  --accent-foreground: 210 40% 98%;
+  --border: 217 24% 20%;
+  --input: 217 24% 20%;
+  --ring: 172 82% 55%;
+  --radius: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(34, 211, 238, 0.12), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.08), transparent 18%),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-body), sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(45, 212, 191, 0.24);
+  color: hsl(var(--foreground));
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 2px;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+body > div {
+  position: relative;
+  z-index: 1;
+}
+
+section {
+  position: relative;
+}
+
+/* Scan line effect */
+.scanline-container {
+  position: relative;
+  overflow: hidden;
+}
+.scanline-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(transparent, rgba(224, 224, 224, 0.15), transparent);
+  animation: scanLine 6s linear infinite;
+  pointer-events: none;
+}
+@keyframes scanLine {
+  0% { transform: translateY(-10px); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Utility classes */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.section-shell {
+  @apply mx-auto max-w-7xl px-6 py-24 lg:px-8;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
