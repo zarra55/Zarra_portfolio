@@ -43,7 +43,7 @@ const config: Config = {
           secondary: "#0a0f1e",
           card: "#0d1525",
         },
-        accent: {
+        palette: {
           red: "#e0e0e0",
           "red-bright": "#f5f5f5",
           blue: "#e0e0e0",

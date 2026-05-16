@@ -96,7 +96,7 @@ export default function Navbar() {
               onClick={() => handleNav(link.label, link.href)}
               className={`text-left px-4 py-3 text-sm tracking-widest uppercase rounded transition-all ${
                 active === link.label
-                  ? "text-accent-red-bright bg-accent-red/10"
+                  ? "text-palette-red-bright bg-palette-red/10"
                   : "text-text-secondary hover:text-white"
               }`}
             >
